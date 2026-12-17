@@ -1,0 +1,8 @@
+# ChangeLog — Module zTown (Dolibarr ERP & CRM)
+
+## Version 1.0.0 (Décembre 2026) — Version initiale
+- **Référentiel codes postaux / villes par pays (`sql/llx_c_ziptown.sql`) :** table `c_ziptown` (code interne, département, pays, code postal, ville, ville en majuscules, actif) avec index sur code postal, ville et pays, et index unique sur le couple code postal + ville.
+- **CRUD complet (`admin/ztownlist.php`, `admin/ztowncard.php`) :** liste avec recherche instantanée et pagination, fiche création/édition/suppression avec confirmation, activation/désactivation, permissions dédiées (lecture, écriture, suppression, import).
+- **Import massif CSV (`admin/ztown_setup.php`) :** import du référentiel `llxqt_c_ziptown` (49 419 lignes, 10 474 codes postaux uniques), mise à jour si le couple zip+ville existe déjà, insertion sinon, code interne recalculé en cas de conflit.
+- **Affichage automatique de la ville (`core/hooks/ztownmain.lib.php` & `js/ztown.js`) :** injection sur tous les formulaires par le hook `printCommonFooter`, détection des champs code postal (tiers, contacts, adhésions, adresses de facturation/livraison), appel AJAX de l'API JSON (`admin/ztownajax.php`) filtré par pays, remplissage automatique de la ville et datalist multi-villes (ex. `01090` → 6 villes).
+- **Configuration (`admin/ztown_setup.php` & `lib/ztown.lib.php`) :** activation/désactivation de l'auto-complétion, nombre minimum de caractères, choix d'afficher `town_up` (majuscules) au lieu de `town`, onglets d'administration (Configuration, Liste, À propos).
